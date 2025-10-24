@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Generate AI Art from Text</h1>
+<form method="POST">
+    <textarea name="prompt" placeholder="Enter your prompt here..." required></textarea>
+    <button type="submit">Generate Image</button>
+</form>
+
+{% if image_path %}
+    <h2>Generated Image:</h2>
+    <img src="{{ url_for('static', filename=image_path) }}" alt="Generated Image">
+{% endif %}
+{% endblock %}
